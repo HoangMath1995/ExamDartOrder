@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dart Orders</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 60%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        input { margin: 5px; padding: 6px; }
+    </style>
+</head>
+<body>
+<h1>Order Management</h1>
+
+<h3>Search Orders</h3>
+<input type="text" id="searchBox" placeholder="Enter item name">
+<button onclick="searchOrder()">Search</button>
+
+<h3>Add Order</h3>
+<input type="text" id="item" placeholder="Item">
+<input type="text" id="itemName" placeholder="Item Name">
+<input type="number" id="price" placeholder="Price">
+<input type="text" id="currency" placeholder="Currency">
+<input type="number" id="quantity" placeholder="Quantity">
+<button onclick="addOrder()">Add</button>
+
+<h3>All Orders</h3>
+<table id="ordersTable">
+    <tr><th>Item</th><th>Name</th><th>Price</th><th>Currency</th><th>Quantity</th></tr>
+</table>
+
+<script type="application/javascript">
+    const orders = [
+        {"Item": "A1000", "ItemName": "Iphone 15", "Price": 1200, "Currency": "USD", "Quantity": 1},
+        {"Item": "A1001", "ItemName": "Iphone 16", "Price": 1500, "Currency": "USD", "Quantity": 1}
+    ];
+
+    function renderOrders(list) {
+        const table = document.getElementById('ordersTable');
+        table.innerHTML = '<tr><th>Item</th><th>Name</th><th>Price</th><th>Currency</th><th>Quantity</th></tr>';
+        list.forEach(o => {
+            const row = `<tr><td>${o.Item}</td><td>${o.ItemName}</td><td>${o.Price}</td><td>${o.Currency}</td><td>${o.Quantity}</td></tr>`;
+            table.innerHTML += row;
+        });
+    }
+
+    function addOrder() {
+        const newOrder = {
+            Item: document.getElementById('item').value,
+            ItemName: document.getElementById('itemName').value,
+            Price: parseFloat(document.getElementById('price').value),
+            Currency: document.getElementById('currency').value,
+            Quantity: parseInt(document.getElementById('quantity').value)
+        };
+        orders.push(newOrder);
+        renderOrders(orders);
+    }
+
+    function searchOrder() {
+        const keyword = document.getElementById('searchBox').value.toLowerCase();
+        const results = orders.filter(o => o.ItemName.toLowerCase().includes(keyword));
+        renderOrders(results);
+    }
+
+    renderOrders(orders);
+</script>
+</body>
+</html>
